@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oriente Zen</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --primary: #ff6f61;
+      --accent: #ffd54f;
+      --bg: #fff8f0;
+      --text: #333;
+      --light: #fef7eb;
+      --dark: #222;
+      --transition: 0.3s;
+    }
+    [data-theme="dark"] {
+      --bg: #2b2b2b;
+      --text: #eee;
+      --light: #383838;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.8; scroll-behavior: smooth; transition: background var(--transition), color var(--transition); }
+    header { position: fixed; width: 100%; top: 0; background: var(--primary); color: #fff; z-index: 1000; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+    .container { max-width: 1200px; margin: auto; padding: 0 3rem; }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 0; }
+    nav .logo { display: flex; align-items: center; }
+    nav .logo svg { width: 50px; margin-right: 0.75rem; }
+    nav a { color: #fff; margin: 0 1.2rem; text-decoration: none; position: relative; font-weight: 500; }
+    nav a::after { content: ''; position: absolute; width: 0; height: 2px; background: var(--accent); left: 0; bottom: -6px; transition: width var(--transition) ease; }
+    nav a:hover::after { width: 100%; }
+    .theme-toggle { cursor: pointer; font-size: 1.4rem; }
+
+    /* Hero parallax */
+    #home { position: relative; height: 85vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: url('banner.jpg') center/cover fixed no-repeat; color: #fff; }
+    #home::after { content: ''; position: absolute; top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6); }
+    #home .content { position: relative; z-index: 1; padding: 0 2rem; }
+    #home h2 { font-size: 3.5rem; margin-bottom: 1.5rem; text-shadow: 2px 2px 6px rgba(0,0,0,0.7); }
+    #home p { font-size: 1.5rem; margin-bottom: 2.5rem; }
+    .btn-primary { background: var(--accent); color: var(--dark); padding: 1rem 2rem; border: none; border-radius: 4px; transition: background var(--transition); text-decoration: none; font-weight: 600; }
+    .btn-primary:hover { background: #ffb300; }
+
+    section { padding: 8rem 0 6rem; }
+    h2.section-title { text-align: center; margin-bottom: 2rem; font-size: 2.25rem; color: var(--primary); }
+
+    /* Search bar */
+    .search-bar { max-width: 400px; margin: 1rem auto 2rem; display: flex; }
+    .search-bar input { flex: 1; padding: .75rem; border: 2px solid var(--primary); border-radius: 4px 0 0 4px; }
+    .search-bar button { padding: .75rem 1.25rem; border: none; background: var(--primary); color: #fff; border-radius: 0 4px 4px 0; cursor: pointer; transition: background var(--transition); }
+    .search-bar button:hover { background: #e65c4e; }
+
+    /* Catálogo com grid e modal */
+    .grid-produtos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 2.5rem; padding: 0 1rem; }
+    .card { background: var(--light); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1); position: relative; cursor: pointer; transition: transform var(--transition), box-shadow var(--transition); }
+    .card:hover { transform: translateY(-8px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+    .card img { width: 100%; height: 200px; object-fit: cover; }
+    .card-body { padding: 1.25rem; }
+    .card-body h3 { margin-bottom: .75rem; font-size: 1.2rem; }
+    .card-body p { margin-bottom: .75rem; color: var(--primary); font-weight: 700; }
+    .modal { display: none; position: fixed; top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.75); justify-content: center; align-items: center; padding:1rem; }
+    .modal.active { display: flex; }
+    .modal-content { background: var(--bg); padding:2.5rem; border-radius:12px; max-width:600px; width:100%; position: relative; }
+    .modal-content .close { position:absolute; top:12px; right:12px; font-size:1.75rem; cursor:pointer; color: var(--text); }
+
+    /* Scroll to top */
+    #scrollTop { position: fixed; bottom: 80px; right: 30px; background: var(--primary); color: #fff; border:none; border-radius:50%; width:50px; height:50px; font-size:1.5rem; cursor:pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.3); display:none; align-items:center; justify-content:center; }
+
+    /* Sobre */
+    #sobre { background: var(--light); }
+    .testemunhos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 2.5rem; }
+    .testemunho { background: var(--bg); padding: 2rem; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border-top: 4px solid var(--primary); }
+    .testemunho:hover { transform: translateY(-8px); }
+    .cliente-img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; margin: auto 0; display: block; }
+    blockquote { font-style: italic; margin-top: .75rem; color: var(--dark); }
+    .cliente-nome { margin-top: 1rem; font-weight: bold; color: var(--primary); text-align: center; }
+
+    /* Contato */
+    #contato form { background: var(--bg); padding: 2.5rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-width: 650px; margin: auto; display: grid; grid-gap: 1.25rem; }
+
+    /* Chat widget */
+    #chat-btn { bottom: 20px; right: 20px; }
+    #chat-box { bottom: 90px; right: 20px; width: 320px; }
+
+    footer { text-align: center; padding: 2.5rem 0; background: var(--dark); color: #fff; }
+  </style>
+</head>
+<body data-theme>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="var(--bg)"/><path d="M32 10 L42 54 L22 54 Z" fill="var(--primary)"/></svg>
+          <span style="font-size:1.5rem; font-weight:700;">Oriente Zen</span>
+        </div>
+        <div class="menu">
+          <a href="#home">Início</a>
+          <a href="#catalogo">Catálogo</a>
+          <a href="#sobre">Sobre Nós</a>
+          <a href="#contato">Contato</a>
+          <i id="theme-toggle" class="fas fa-moon theme-toggle" title="Alternar Tema"></i>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home">
+    <div class="container content">
+      <h2>Bem-vindo à Oriente Zen</h2>
+      <p>Onde a tradição oriental encontra a modernidade. Explore
+      nossos produtos selecionados para trazer paz e harmonia ao seu dia a dia.</p>
+      <a href="#catalogo" class="btn-primary">Ver Catálogo</a>
+    </div>
+  </section>
+
+  <section id="catalogo" class="container">
+    <h2 class="section-title">Catálogo de Produtos</h2>
+    <div class="search-bar">
+      <input type="text" id="search" placeholder="Buscar produto...">
+      <button onclick="searchProducts()"><i class="fas fa-search"></i></button>
+    </div>
+    <div class="grid-produtos" id="produtos">
+      <div class="card" data-prod="Incenso de Jasmim|Incensos|R$12,00|incenso_jasmim.jpg">
+        <img src="https://imgs.search.brave.com/e_ahWBnTT4ki9FNDRxNTZIdUSSiRv2vTvLBFOo5GstQ/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9odHRw/Mi5tbHN0YXRpYy5j/b20vRF9RX05QXzJY/XzYxNzY4Mi1NTFU3/MjU2MTE0OTc4Nl8x/MTIwMjMtRS53ZWJw" alt="Incenso de Jasmim">
+        <div class="card-body"><h3>Incenso de Jasmim</h3><p>R$ 12,00</p></div>
+      </div>
+      <div class="card" data-prod="Lanterna Vermelha|Lanternas|R$35,00|lanterna_papel.jpg">
+        <img src="https://imgs.search.brave.com/7862Gh2sdgJTmKt36SdK_VTqKivZflDE60fC8V1GCbM/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tYWdh/emluZTI1LnZ0ZXhp/bWcuY29tLmJyL2Fy/cXVpdm9zL2lkcy8x/NjgyNTQtMjYwLTI2/MC9Dcm9tdXMtRmVz/dGFzLS0tTGFudGVy/bmEtZGUtUGFwZWwt/UmVkb25kYS0zNWNt/LVZlcmRlLmpwZz92/PTYzNzM2NjU2NDA3/MTk3MDAwMA" alt="Lanterna Vermelha">
+        <div class="card-body"><h3>Lanterna Vermelha</h3><p>R$ 35,00</p></div>
+      </div>
+      <div class="card" data-prod="Vaso de Cerâmica Oriental|Cerâmicas|R$89,00|vaso_ceramica.jpg">
+        <img src="https://imgs.search.brave.com/m-fstR8thV7cwiRIvDiT3cYti-rmIIx9Ku7EYZ8uaas/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL0kv/NTFpY1prOE5yUUwu/anBn" alt="Vaso de Cerâmica Oriental">
+        <div class="card-body"><h3>Vaso de Cerâmica Oriental</h3><p>R$ 89,00</p></div>
+      </div>
+      <div class="card" data-prod="Conjunto de Chá em Cerâmica|Cerâmicas|R$120,00|conjunto_cha.jpg">
+        <img src="https://imgs.search.brave.com/B1243RaxxH0l6zVTITw5OsacJ6ZJFvcx0ITzAlboeEE/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL0kv/NTFwY3RoYmZtYUwu/anBn" alt="Conjunto de Chá em Cerâmica">
+        <div class="card-body"><h3>Conjunto de Chá em Cerâmica</h3><p>R$ 120,00</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre" class="container">
+    <h2 class="section-title">Sobre Nós</h2>
+    <p>Na Oriente Zen, somos apaixonados pela cultura oriental. Cada produto é escolhido a dedo, com respeito à tradição e à arte milenar.</p>
+    <div class="testemunhos">
+      <div class="testemunho">
+        <img src="cliente1.jpg" alt="Mariana F." class="cliente-img">
+        <blockquote>“Adorei a qualidade dos produtos, sensacional!”</blockquote>
+        <p class="cliente-nome">Mariana Fernandes</p>
+      </div>
+      <div class="testemunho">
+        <img src="cliente2.jpg" alt="Pedro R." class="cliente-img">
+        <blockquote>“Me sinto em paz sempre que acendo meu incenso de jasmim.”</blockquote>
+        <p class="cliente-nome">Pedro Rocha</p>
+      </div>
+      <div class="testemunho">
+        <img src="cliente3.jpg" alt="Julia S." class="cliente-img">
+        <blockquote>“A variedade de cerâmicas é incrível, super recomendo!”</blockquote>
+        <p class="cliente-nome">Julia Santos</p>
+      </div>
+      <div class="testemunho">
+        <img src="cliente4.jpg" alt="Eduardo L." class="cliente-img">
+        <blockquote>“O atendimento e a entrega foram impecáveis.”</blockquote>
+        <p class="cliente-nome">Eduardo Lima</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="container">
+    <h2 class="section-title">Fale Conosco</h2>
+    <form onsubmit="enviarFormulario(event)">
+      <input type="text" placeholder="Nome" required>
+      <input type="email" placeholder="Email" required>
+      <textarea rows="4" placeholder="Mensagem" required></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+
+  <button id="scrollTop" title="Topo"><i class="fas fa-chevron-up"></i></button>
+
+  <div id="product-modal" class="modal">
+    <div class="modal-content">
+      <i class="fas fa-times close"></i>
+      <h3 id="modal-title"></h3>
+      <img id="modal-img" src="" alt="" style="width:100%; border-radius:8px; margin-bottom:1rem;">
+      <p id="modal-price" style="font-weight:700; color:var(--primary);"></p>
+    </div>
+  </div>
+
+  <button id="chat-btn"><i class="fas fa-comments"></i></button>
+  <div id="chat-box">
+    <div id="chat-header">Chat Online</div>
+    <div id="chat-messages"></div>
+    <div id="chat-input"><input type="text" placeholder="Escreva..."><button>Enviar</button></div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Oriente Zen - Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById('theme-toggle');
+    themeToggle.addEventListener('click', () => { document.body.dataset.theme = document.body.dataset.theme === 'dark' ? '' : 'dark'; themeToggle.classList.toggle('fa-sun'); });
+    const scrollBtn = document.getElementById('scrollTop'); window.addEventListener('scroll', () => { scrollBtn.style.display = window.scrollY > 300 ? 'flex' : 'none'; }); scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    document.querySelectorAll('.card').forEach(card => { card.addEventListener('click', () => { const [name, cat, price, img] = card.dataset.prod.split('|'); document.getElementById('modal-title').textContent = name; document.getElementById('modal-price').textContent = price; document.getElementById('modal-img').src = img; document.getElementById('product-modal').classList.add('active'); }); }); document.querySelector('.modal .close').addEventListener('click', () => { document.getElementById('product-modal').classList.remove('active'); });
+    function searchProducts() { const query = document.getElementById('search').value.toLowerCase(); document.querySelectorAll('.card').forEach(card => { const name = card.dataset.prod.split('|')[0].toLowerCase(); card.style.display = name.includes(query) ? 'block' : 'none'; }); }
+    const chatBtn = document.getElementById('chat-btn'); const chatBox = document.getElementById('chat-box'); chatBtn.addEventListener('click', () => chatBox.classList.toggle('active')); document.querySelector('#chat-input button').addEventListener('click', () => { const input = document.querySelector('#chat-input input'); const msg = input.value.trim(); if (!msg) return; const msgBox = document.createElement('div'); msgBox.textContent = msg; document.getElementById('chat-messages').appendChild(msgBox); input.value = ''; });
+    document.querySelectorAll('nav a').forEach(link => link.addEventListener('click', e => { e.preventDefault(); document.querySelector(link.getAttribute('href')).scrollIntoView({ behavior: 'smooth' }); }));
+    function enviarFormulario(e) { e.preventDefault(); alert('Obrigado! Sua mensagem foi enviada com sucesso.'); }
+  </script>
+</body>
+</html>
